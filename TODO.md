@@ -9,9 +9,10 @@ _Last updated: 2026-11-30_
 - [ ] **Pick which "smarter Ultron" ideas to build next** (list in Claude's reply, 22 Oct). Claude suggests starting with: learn real task durations, a morning energy tap, and next steps for each goal.
 - [ ] **Speech-to-text provider for voice notes:** decide at Phase 7.
 - [ ] **Answer the email questions on your 🗂 Board:** to-dos from emails more than a week old show "(?) From an email on 20 Sep. Still needed?". Tick the done ones, delete the ones you don't need, or delete just the "(?) …" part to keep one.
-- [ ] **Look over your 🗂 Board** (https://www.notion.so/3ffa7060f22081acb1b0e1ad835f032c) and say what's filed wrong, including 🚀 Cyber career once it's loaded (reword, delete or add steps there: your edits win).
+- [ ] **Look over your 🗂 Board** (https://www.notion.so/3ffa7060f22081acb1b0e1ad835f032c) and say what's filed wrong, including the new 🚀 Cyber career (reword, delete or add steps there: your edits win).
 
 ## Do (manual setup)
+- [ ] **Send `/sync` in Telegram** so the Board shows 🚀 Cyber career in place of 🚀 AI career. Then tidy two leftovers from the old goal: the to-do "Start a cybersecurity project" (now covered by the roadmap) and the weekly goal about AI-focused applications. Optional: delete the merged branch `roadmap-retire` on GitHub.
 - [ ] **Mac clone (30 Nov): finish setup if you'll work there.** Inside it run `git clone https://github.com/QuantumQode/ultron-private.git private`, copy your `.env` across, then `python3 -m venv .venv` and `.venv/bin/python -m pip install -e ".[dev]"`. Changes reach the server only via GitHub: push from the Mac, then on the server `git pull` + rebuild. Don't run the bot on the Mac while the server copy runs (same bot token).
 - [ ] **First friend on Gmail = the real Gmail test:** when they set up, run the email check (`ultron.check`). If Gmail refuses an app password, tell Claude.
 - [ ] **Back up your SSH private key** `C:\Users\PouriaReset\.ssh\id_ed25519` (password manager or USB). Never share it; only the `.pub` file is safe to share.
@@ -40,13 +41,13 @@ Tell Claude anything that felt off (tone, length, too pushy, wrong filing, uncle
 - [ ] **⚠️ lines in chat:** if Ultron says "No card was actually made", ask again; tell Claude if one shows up when it shouldn't.
 
 ## Waiting on review
-- [ ] **Open and merge the roadmap `--retire` PR** (cybersecurity switch, 30 Nov): https://github.com/QuantumQode/ultron/pull/new/roadmap-retire (branch `roadmap-retire`, commit `d50ea91`, 655 tests pass). Merging auto-deploys it. Then tell Claude to switch: DB backup, retire 🚀 AI career, load `cyber-career.json`, `/sync`.
 
 ## Placeholders in code
 - [ ] **Claude prices are hard-coded** in `ultron/ops/guard.py` (`PRICES`, checked 2026-10-19). Update them if Anthropic changes prices or you switch models; until then, unknown models are costed at the highest rate.
 
 ## Done
 _Older entries (before 1 Nov) are in [DONE-ARCHIVE.md](DONE-ARCHIVE.md)._
+- [x] 2026-11-30: **Cyber roadmap switched** (14:30): `--retire` merged to main and auto-deployed (`d50ea91`); 🚀 AI career retired (34 open steps, 4 habits dropped; done steps kept); 🚀 Cyber career loaded (43 steps, 4 habits) and now active. Backup from just before: `~/ultron/backups/pre-cyber-switch-2026-11-30.db`.
 - [x] 2026-11-30: **Career goal changed to cybersecurity:** SOC analyst L1, retire 🚀 AI career, keep 110 min a day (45 on work days), target by Oct 2027. Roadmap approved: `roadmaps/cyber-career.json` (6 phases, 43 steps, 4 habits, Security+ mid-March).
 - [x] 2026-11-30: **Auto-deploy live** (commits `07444ca`, `bdc8394`): every 5 min the server deploys new `main` once GitHub tests pass, avoiding ±15 min around briefs/reviews/03:30 backup, backing up the DB to `backups/pre-deploy-<commit>.db` (last 10 kept), rolling back if the bot doesn't start, and messaging you on Telegram. First deploy 13:48 went through cleanly.
 - [x] 2026-11-26: **Date fix deployed** (18:18, commit `bc3e1d7`): your past chat messages reach Claude with their date. Backup from just before: `~/ultron/backups/pre-date-stamp-2026-11-26.db`. Old `neutralise` branch deleted (it's all in `archive-main`).
