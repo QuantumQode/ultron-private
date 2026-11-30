@@ -3,14 +3,13 @@
 _Last updated: 2026-11-30_
 
 ## Decide
-- [ ] **Cybersecurity switch (30 Nov): review the draft roadmap and say go.** Decided: SOC analyst L1, retire 🚀 AI career, keep 110 min a day (45 on work days), target by Oct 2027. Draft: `private/roadmaps/cyber-career.json` (6 phases, 43 steps, 4 habits; Security+ exam mid-March, home SOC lab, phishing triage tool). Next: a `--retire` option for the old roadmap (branch + PR), then load it on the server and `/sync`.
 - [ ] **Auto-deploy: test it from your Mac, then say go for docs.** Make any small change on the Mac (e.g. a typo in README.md), commit, `git push`. Within ~10 min you should get "🛠 Deployed …" in Telegram. Log on the server: `journalctl -u ultron-autodeploy`. Turn off: `sudo systemctl disable --now ultron-autodeploy.timer`.
 - [ ] **RAG / semantic recall: decide the design and when to build it** (prompt drafted 9 Nov). Semantic search over the activity log, email summaries, journal and Reflect summaries, and old Board/Log notes, through one read-only `recall` tool. Proposed: `sqlite-vec` inside the existing SQLite database, a local embedding model (no data leaves the VPS), and hybrid keyword (SQLite FTS5) + vector search. Measured on 30–50 labelled questions (recall@5, MRR) for the CV. The index must follow the existing deletion rules: Reflect transcripts (90 days, blanked in the log) and email summaries (90 days) lose their embeddings too. Decide: (1) the embedding model: local (small, ~100 MB, so it fits once friends each get a container in Phase 5, or one shared model for all) or hosted (Voyage AI, Anthropic's recommended partner: a new outbound service that would see your data, needs your OK); (2) what gets indexed; (3) timing: Phase 1 and the repo split are done, so either now on its own `rag` branch, or after the friends phases (3–6). **Claude's full design and 8-step plan: reply of 19 Nov** (recommends a local `bge-small-en-v1.5` via `fastembed`, keyword search first, then vectors, measuring the gain). Also decide whether chat history and full Reflect transcripts get indexed, or only summaries.
 - [ ] **Continue Phase 4 (onboarding) later:** steps 1–4 (`/start` offers setup to a new user, onboarding "rules" become facts, a coaching-style question, the `/` command menu) are parked on branch `phase4-onboarding` (commit `521b3f3`, server only, not pushed; 623 tests pass). Not yet tested live or deployed. Next: a real first-run test with a second bot: make a bot in BotFather and an empty "Ultron Test" Notion page shared with your integration (under $0.10 of Claude calls). Then merge into `main`.
 - [ ] **Pick which "smarter Ultron" ideas to build next** (list in Claude's reply, 22 Oct). Claude suggests starting with: learn real task durations, a morning energy tap, and next steps for each goal.
 - [ ] **Speech-to-text provider for voice notes:** decide at Phase 7.
 - [ ] **Answer the email questions on your 🗂 Board:** to-dos from emails more than a week old show "(?) From an email on 20 Sep. Still needed?". Tick the done ones, delete the ones you don't need, or delete just the "(?) …" part to keep one.
-- [ ] **Look over your 🗂 Board** (https://www.notion.so/3ffa7060f22081acb1b0e1ad835f032c) and say what's filed wrong, including 🚀 AI career (reword, delete or add steps there: your edits win).
+- [ ] **Look over your 🗂 Board** (https://www.notion.so/3ffa7060f22081acb1b0e1ad835f032c) and say what's filed wrong, including 🚀 Cyber career once it's loaded (reword, delete or add steps there: your edits win).
 
 ## Do (manual setup)
 - [ ] **Mac clone (30 Nov): finish setup if you'll work there.** Inside it run `git clone https://github.com/QuantumQode/ultron-private.git private`, copy your `.env` across, then `python3 -m venv .venv` and `.venv/bin/python -m pip install -e ".[dev]"`. Changes reach the server only via GitHub: push from the Mac, then on the server `git pull` + rebuild. Don't run the bot on the Mac while the server copy runs (same bot token).
@@ -19,7 +18,7 @@ _Last updated: 2026-11-30_
 - [ ] **Check your way back into the server:** in the OVH Control Panel open the VPS → **KVM**, and sign in as `ubuntu` with the emailed password (or set a new one with `sudo passwd ubuntu` over SSH). SSH no longer accepts passwords, so this console is your fallback.
 - [ ] **Workout mornings card (5 Nov, "Tue, Fri, Sat"):** if you never tapped ✅ Apply, the 📌 Workout entry is unchanged. Check 📌 My schedule on the Board and ask Ultron to fix it if needed.
 - [ ] **How long does your daily video habit take?** Tell Claude or write it on the Board, so the planner times it right.
-- [ ] **Want different AI career time or habit days?** Now 110 min (45 min on days with under 6 h free), LinkedIn messages Tue/Sat, a weekly comment Wed, and applications Sat from 25 Jan. Tell Claude: they're set in `data/roadmaps/ai-career.json` on the server.
+- [ ] **Want different cyber career time or habit days?** 110 min (45 min on days with under 6 h free), LinkedIn messages Tue/Sat and a threat-report comment Wed from 14 Dec, applications Sat from 15 Mar. Tell Claude: they're set in `roadmaps/cyber-career.json`.
 - [ ] **Move Apple Notes to Notion:** paste your existing notes into the 📥 Inbox whenever you like. Ultron sorts them onto the Board within the hour.
 - [ ] **Telegram group (optional, any time):** create a private group with Topics (💬 Chat, 🧠 Reflect, 📋 Briefs), add @UltronOrg_bot and **make it an admin**. Then send `/status` inside each topic and put the chat id → `TELEGRAM_GROUP_ID` and each topic id → `TELEGRAM_TOPIC_CHAT` / `_REFLECT` / `_BRIEFS` in `.env` **on the server** (`nano ~/ultron/.env`, then `docker restart ultron`).
 - [ ] **RAG eval set (later): check the labelled questions** once Claude builds them from a backup copy. Correct any wrong expected answers. This set stays in this private repo because it holds your data; a synthetic one goes in the public repo.
@@ -41,12 +40,14 @@ Tell Claude anything that felt off (tone, length, too pushy, wrong filing, uncle
 - [ ] **⚠️ lines in chat:** if Ultron says "No card was actually made", ask again; tell Claude if one shows up when it shouldn't.
 
 ## Waiting on review
+- [ ] **Open and merge the roadmap `--retire` PR** (cybersecurity switch, 30 Nov): https://github.com/QuantumQode/ultron/pull/new/roadmap-retire (branch `roadmap-retire`, commit `d50ea91`, 655 tests pass). Merging auto-deploys it. Then tell Claude to switch: DB backup, retire 🚀 AI career, load `cyber-career.json`, `/sync`.
 
 ## Placeholders in code
 - [ ] **Claude prices are hard-coded** in `ultron/ops/guard.py` (`PRICES`, checked 2026-10-19). Update them if Anthropic changes prices or you switch models; until then, unknown models are costed at the highest rate.
 
 ## Done
 _Older entries (before 1 Nov) are in [DONE-ARCHIVE.md](DONE-ARCHIVE.md)._
+- [x] 2026-11-30: **Career goal changed to cybersecurity:** SOC analyst L1, retire 🚀 AI career, keep 110 min a day (45 on work days), target by Oct 2027. Roadmap approved: `roadmaps/cyber-career.json` (6 phases, 43 steps, 4 habits, Security+ mid-March).
 - [x] 2026-11-30: **Auto-deploy live** (commits `07444ca`, `bdc8394`): every 5 min the server deploys new `main` once GitHub tests pass, avoiding ±15 min around briefs/reviews/03:30 backup, backing up the DB to `backups/pre-deploy-<commit>.db` (last 10 kept), rolling back if the bot doesn't start, and messaging you on Telegram. First deploy 13:48 went through cleanly.
 - [x] 2026-11-26: **Date fix deployed** (18:18, commit `bc3e1d7`): your past chat messages reach Claude with their date. Backup from just before: `~/ultron/backups/pre-date-stamp-2026-11-26.db`. Old `neutralise` branch deleted (it's all in `archive-main`).
 - [x] 2026-11-26: **Date bug cause found and stamping decided:** only your past messages get a date stamp.
