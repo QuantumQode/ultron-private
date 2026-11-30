@@ -1,6 +1,6 @@
 # TODO
 
-_Last updated: 2026-11-26_
+_Last updated: 2026-11-30_
 
 ## Decide
 - [ ] **RAG / semantic recall: decide the design and when to build it** (prompt drafted 9 Nov). Semantic search over the activity log, email summaries, journal and Reflect summaries, and old Board/Log notes, through one read-only `recall` tool. Proposed: `sqlite-vec` inside the existing SQLite database, a local embedding model (no data leaves the VPS), and hybrid keyword (SQLite FTS5) + vector search. Measured on 30–50 labelled questions (recall@5, MRR) for the CV. The index must follow the existing deletion rules: Reflect transcripts (90 days, blanked in the log) and email summaries (90 days) lose their embeddings too. Decide: (1) the embedding model: local (small, ~100 MB, so it fits once friends each get a container in Phase 5, or one shared model for all) or hosted (Voyage AI, Anthropic's recommended partner: a new outbound service that would see your data, needs your OK); (2) what gets indexed; (3) timing: Phase 1 and the repo split are done, so either now on its own `rag` branch, or after the friends phases (3–6). **Claude's full design and 8-step plan: reply of 19 Nov** (recommends a local `bge-small-en-v1.5` via `fastembed`, keyword search first, then vectors, measuring the gain). Also decide whether chat history and full Reflect transcripts get indexed, or only summaries.
@@ -11,7 +11,7 @@ _Last updated: 2026-11-26_
 - [ ] **Look over your 🗂 Board** (https://www.notion.so/3ffa7060f22081acb1b0e1ad835f032c) and say what's filed wrong, including 🚀 AI career (reword, delete or add steps there: your edits win).
 
 ## Do (manual setup)
-- [ ] **Re-clone on your PC** (your old copy points at the renamed archive): in a new folder run `git clone https://github.com/QuantumQode/ultron.git`, then inside it `git clone https://github.com/QuantumQode/ultron-private.git private`, copy your `.env` across, and reinstall (`python -m venv .venv` then `.\.venv\Scripts\python.exe -m pip install -e ".[dev]"`). TODO.md is now `private/TODO.md`.
+- [ ] **Mac clone (30 Nov): finish setup if you'll work there.** Inside it run `git clone https://github.com/QuantumQode/ultron-private.git private`, copy your `.env` across, then `python3 -m venv .venv` and `.venv/bin/python -m pip install -e ".[dev]"`. Changes reach the server only via GitHub: push from the Mac, then on the server `git pull` + rebuild. Don't run the bot on the Mac while the server copy runs (same bot token).
 - [ ] **First friend on Gmail = the real Gmail test:** when they set up, run the email check (`ultron.check`). If Gmail refuses an app password, tell Claude.
 - [ ] **Back up your SSH private key** `C:\Users\PouriaReset\.ssh\id_ed25519` (password manager or USB). Never share it; only the `.pub` file is safe to share.
 - [ ] **Check your way back into the server:** in the OVH Control Panel open the VPS → **KVM**, and sign in as `ubuntu` with the emailed password (or set a new one with `sudo passwd ubuntu` over SSH). SSH no longer accepts passwords, so this console is your fallback.
