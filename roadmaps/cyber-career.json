@@ -1,0 +1,334 @@
+{
+ "project": "Cyber career",
+ "title": "🚀 Cyber career",
+ "goal": "First role as a SOC analyst (Level 1), then on to incident response or detection engineering",
+ "target": "within 6–10 months (by Oct 2027)",
+ "area": "Career",
+ "starts": "2026-11-30",
+ "daily_minutes": 110,
+ "short_minutes": 45,
+ "short_below": 360,
+ "notes": "About 11–12 h a week. Course videos and TryHackMe rooms on weekday evenings; lab and project work in longer blocks, best in the morning after the workout (deep work); the learning log about 15–20 min a day; one local security meetup a month (BSides, OWASP, DEF CON group). Security+ exam aimed at mid-March. On a short (work) day, keep it light: one TryHackMe room, Security+ flashcards or the learning log.",
+ "phases": [
+  {
+   "phase": 1,
+   "title": "Foundations",
+   "span": "weeks 1–6",
+   "starts": "2026-11-30",
+   "ends": "2027-01-10",
+   "goal": "Networking, Linux, Windows and core security ideas, enough to follow SOC work. Christmas weeks are lighter.",
+   "checkpoint": "TryHackMe Cyber Security 101 done, Security+ domains 1–2 covered, exam booked",
+   "stages": [
+    {
+     "title": "Week 1 — Set up and pick the target",
+     "due": "2026-12-06",
+     "steps": [
+      {
+       "title": "Collect 10 real UK SOC Analyst L1 job ads in a sheet",
+       "details": "Skills, certs, clearance, salary, location. This is what you aim at; re-check it each month."
+      },
+      {
+       "title": "Rewrite your LinkedIn headline: \"Technical analyst moving into cyber security (SOC) | Python | Security+ in progress\""
+      },
+      {
+       "title": "Sign up to TryHackMe and start the Cyber Security 101 path",
+       "details": "Premium is a small monthly fee and worth it for the SOC paths.",
+       "link": "https://tryhackme.com"
+      },
+      {
+       "title": "Set up a GitHub repo soc-portfolio for notes, write-ups and projects"
+      },
+      {
+       "title": "Pick the Security+ (SY0-701) study kit",
+       "details": "Professor Messer's free video course plus a set of practice exams (e.g. Jason Dion).",
+       "link": "https://www.professormesser.com"
+      }
+     ]
+    },
+    {
+     "title": "Weeks 2–3 — Networking and Linux",
+     "due": "2026-12-20",
+     "steps": [
+      {
+       "title": "Networking basics: OSI and TCP/IP, DNS, HTTP, common ports",
+       "details": "TryHackMe networking rooms."
+      },
+      {
+       "title": "Linux command line: TryHackMe Linux Fundamentals 1–3"
+      },
+      {
+       "title": "Wireshark: capture and read your own traffic, write one note on what you saw"
+      },
+      {
+       "title": "Security+ domain 1: general security concepts"
+      }
+     ]
+    },
+    {
+     "title": "Weeks 4–6 — Windows and threats (lighter over Christmas)",
+     "due": "2027-01-10",
+     "steps": [
+      {
+       "title": "Windows fundamentals and Active Directory basics (TryHackMe)"
+      },
+      {
+       "title": "Security+ domain 2: threats, vulnerabilities and mitigations"
+      },
+      {
+       "title": "Learn the frameworks: Cyber Kill Chain, Pyramid of Pain, MITRE ATT&CK",
+       "details": "First module of TryHackMe's SOC Level 1 path."
+      },
+      {
+       "title": "Book the Security+ exam for mid-March",
+       "details": "A fixed date keeps you honest. Check the current UK voucher price; Pearson VUE test centre or online."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 2,
+   "title": "Security+ and SOC core skills",
+   "span": "weeks 7–16",
+   "starts": "2027-01-11",
+   "ends": "2027-03-21",
+   "goal": "Pass Security+ and finish TryHackMe SOC Level 1: the two things most UK SOC L1 ads ask for.",
+   "checkpoint": "Security+ passed, SOC Level 1 certificate on LinkedIn",
+   "stages": [
+    {
+     "title": "Weeks 7–10 — Security+ domains 3–5 and traffic analysis",
+     "due": "2027-02-07",
+     "steps": [
+      {
+       "title": "Security+ domain 3: security architecture"
+      },
+      {
+       "title": "Security+ domain 4: security operations",
+       "details": "This is the SOC domain: go deep."
+      },
+      {
+       "title": "Security+ domain 5: programme management and oversight",
+       "details": "Overlaps your governance reading: quick win."
+      },
+      {
+       "title": "SOC Level 1: network security and traffic analysis (Snort, Zeek, Wireshark)"
+      }
+     ]
+    },
+    {
+     "title": "Weeks 11–14 — Endpoints, SIEM and practice exams",
+     "due": "2027-03-07",
+     "steps": [
+      {
+       "title": "SOC Level 1: endpoint monitoring (Sysmon, Windows event logs)"
+      },
+      {
+       "title": "SOC Level 1: SIEM with Splunk, plus Splunk's free intro training"
+      },
+      {
+       "title": "Practice exams until you score 85%+ twice in a row"
+      }
+     ]
+    },
+    {
+     "title": "Weeks 15–16 — Pass Security+",
+     "due": "2027-03-21",
+     "steps": [
+      {
+       "title": "Sit the Security+ exam"
+      },
+      {
+       "title": "Finish TryHackMe SOC Level 1 and post both certificates on LinkedIn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 3,
+   "title": "Home lab and portfolio",
+   "span": "months 2–5",
+   "starts": "2027-01-04",
+   "ends": "2027-05-02",
+   "goal": "Three public projects that prove you can do the work, not just pass exams. Runs alongside Phase 2.",
+   "checkpoint": "Lab write-up, 3 incident reports and the triage tool on GitHub; SOC CV done",
+   "stages": [
+    {
+     "title": "Project 1 — Home SOC lab",
+     "due": "2027-02-28",
+     "steps": [
+      {
+       "title": "Build the lab: Wazuh (or Elastic) SIEM, a Windows VM with Sysmon, an Ubuntu VM and a Kali attacker",
+       "details": "VirtualBox on your PC, or a cheap separate cloud box. Not the Ultron server."
+      },
+      {
+       "title": "Simulate attacks (SSH/RDP brute force, Atomic Red Team tests) and catch them in the SIEM"
+      },
+      {
+       "title": "Write 5 detection rules, each mapped to a MITRE ATT&CK technique"
+      },
+      {
+       "title": "Publish the write-up on GitHub with a diagram and screenshots"
+      }
+     ]
+    },
+    {
+     "title": "Project 2 — Investigation write-ups",
+     "due": "2027-04-04",
+     "steps": [
+      {
+       "title": "Work 6 alerts on LetsDefend or Blue Team Labs Online",
+       "details": "Mix: phishing, malware, web attack."
+      },
+      {
+       "title": "Write 3 incident reports in SOC format",
+       "details": "Summary, timeline, IOCs, verdict, actions taken. Publish them."
+      }
+     ]
+    },
+    {
+     "title": "Project 3 — Python phishing triage tool",
+     "due": "2027-05-02",
+     "steps": [
+      {
+       "title": "Parse a .eml file: SPF/DKIM/DMARC results, sender path, URLs, attachment hashes"
+      },
+      {
+       "title": "Check URLs and hashes against VirusTotal and AbuseIPDB, then score the email"
+      },
+      {
+       "title": "Optional: an LLM-written verdict summary",
+       "details": "Keeps your AI background in the story."
+      },
+      {
+       "title": "Publish with a README and a short demo"
+      },
+      {
+       "title": "Rewrite your CV for SOC L1 with the 3 projects and Security+"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 4,
+   "title": "Network and visibility",
+   "span": "months 1–10",
+   "starts": "2026-12-14",
+   "ends": "2027-10-03",
+   "goal": "People in UK security who know your name and work. Most L1 roles fill through referrals and meetups.",
+   "checkpoint": "3 posts out, 3 SOC analysts spoken to, a meetup attended most months",
+   "stages": [
+    {
+     "title": "Ongoing",
+     "steps": [
+      {
+       "title": "Find your local security meetups and go to one",
+       "details": "OWASP chapter, a DEF CON group, BSides London (usually June)."
+      },
+      {
+       "title": "Ask 3 SOC analysts for a 15-minute chat about their path and how their team hires"
+      },
+      {
+       "title": "Post on LinkedIn about each finished project (3 posts)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 5,
+   "title": "Applying and interviewing",
+   "span": "months 4–10",
+   "starts": "2027-03-08",
+   "ends": "2027-10-03",
+   "goal": "Land a SOC Analyst L1 role (or a security-focused bridge job). Applications start once Security+ is booked in.",
+   "checkpoint": "an offer",
+   "stages": [
+    {
+     "title": "Get ready",
+     "due": "2027-03-28",
+     "steps": [
+      {
+       "title": "Build an applications tracker",
+       "details": "Role, company, date, contact, status, reply."
+      },
+      {
+       "title": "List target employers",
+       "details": "MSSPs and in-house SOCs, cleared roles in defence and government (your BPSS/SC eligibility helps), graduate and apprenticeship schemes."
+      }
+     ]
+    },
+    {
+     "title": "Interview prep",
+     "due": "2027-05-02",
+     "steps": [
+      {
+       "title": "Write 6 STAR stories from your analyst work"
+      },
+      {
+       "title": "Practise technical scenarios: \"walk me through a phishing alert\", Windows event IDs (4624/4625/4688), ports and protocols"
+      },
+      {
+       "title": "Do a mock interview with a contact (or with Ultron)"
+      }
+     ]
+    },
+    {
+     "title": "Stretch — Blue Team Level 1",
+     "due": "2027-07-04",
+     "steps": [
+      {
+       "title": "If no offer by May: decide on BTL1 (hands-on blue team cert)",
+       "details": "Check the current price; it's a practical exam that sets you apart from Security+-only CVs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 6,
+   "title": "Grow in the role",
+   "span": "months 10–24",
+   "starts": "2027-10-04",
+   "ends": "2028-10-29",
+   "goal": "Once you're in, move up to L2, incident response or detection engineering; AI security can come back here.",
+   "checkpoint": "an L2 / IR / detection role",
+   "stages": [
+    {
+     "title": "Later",
+     "steps": [
+      {
+       "title": "Pick the next cert: CySA+ or Microsoft SC-200, matching your employer's stack"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "habits": [
+  {
+   "title": "Cyber career: learning log (one paragraph on what you learned)",
+   "starts": "2026-11-30",
+   "details": "About 15–20 min. It becomes material for your posts."
+  },
+  {
+   "title": "Cyber career: message someone on LinkedIn in a SOC or blue team role",
+   "days": "tue,sat",
+   "starts": "2026-12-14",
+   "details": "Ask one specific question about their path; don't ask for a job. Two a week."
+  },
+  {
+   "title": "Cyber career: read one incident or threat report and comment on it",
+   "days": "wed",
+   "starts": "2026-12-14",
+   "details": "e.g. a DFIR Report write-up or an NCSC advisory. Comment on LinkedIn or note it in the log."
+  },
+  {
+   "title": "Cyber career: weekly applications (2–3 stretch, 5–8 realistic, 2–3 bridge)",
+   "days": "sat",
+   "starts": "2027-03-15",
+   "details": "About 3–4 h. Tailor each one, log it in the tracker, check what's getting replies."
+  }
+ ]
+}
