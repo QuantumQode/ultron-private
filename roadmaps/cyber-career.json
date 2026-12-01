@@ -1,14 +1,14 @@
 {
  "project": "Cyber career",
- "title": "🚀 Cyber career",
- "goal": "First role as a SOC analyst (Level 1), then on to incident response or detection engineering",
- "target": "within 6–10 months (by Oct 2027)",
+ "title": "🚀 Career: SOC + FDE",
+ "goal": "First role as a SOC analyst (Level 1), building toward Forward Deployed Engineer work in security, defence or AI: technical, customer-facing, shipping real systems",
+ "target": "SOC L1 within 6–10 months (by Oct 2027); FDE-ready portfolio by summer 2027, FDE roles on the target list",
  "area": "Career",
  "starts": "2026-11-30",
  "daily_minutes": 110,
  "short_minutes": 45,
  "short_below": 360,
- "notes": "About 11–12 h a week. Course videos and TryHackMe rooms on weekday evenings; lab and project work in longer blocks, best in the morning after the workout (deep work); the learning log about 15–20 min a day; one local security meetup a month (BSides, OWASP, DEF CON group). Security+ exam aimed at mid-March. On a short (work) day, keep it light: one TryHackMe room, Security+ flashcards or the learning log.",
+ "notes": "About 11–12 h a week, shared between the two tracks. Until Security+ (mid-March) roughly four fifths cyber, one fifth FDE; after it, about half and half. Course videos and TryHackMe rooms on weekday evenings; lab, project and coding work in longer blocks, best in the morning after the workout (deep work); the learning log about 15–20 min a day; one local security or tech meetup a month. On a short (work) day, keep it light: one TryHackMe room, Security+ flashcards or the learning log. Where a step serves both tracks (the phishing triage tool, the home lab, Ultron) write it up for both.",
  "phases": [
   {
    "phase": 1,
@@ -304,6 +304,170 @@
      ]
     }
    ]
+  },
+  {
+   "phase": 7,
+   "title": "FDE foundations",
+   "span": "weeks 2–10",
+   "starts": "2026-12-07",
+   "ends": "2027-02-07",
+   "goal": "Know what FDE roles ask for and close the gaps in Python, SQL and APIs. Light until Security+.",
+   "checkpoint": "FDE job-ad sheet done, SQL and API basics solid, a one-page 'why SOC + FDE' story",
+   "stages": [
+    {
+     "title": "December — What FDEs do",
+     "due": "2026-12-20",
+     "steps": [
+      {
+       "title": "Collect 10 UK Forward Deployed / Solutions Engineer job ads in the same sheet as the SOC ones",
+       "details": "Mix: defence/data platforms, AI labs' London offices, security vendors. Note what overlaps with SOC (Python, Linux, clearance, talking to customers)."
+      },
+      {
+       "title": "Read how FDE work is described by companies that hire for it, and note the interview format",
+       "details": "Typical: a decomposition/case interview (a customer wants X, how do you deliver it?), live coding, and a past-project deep dive."
+      },
+      {
+       "title": "Write a one-page story: why SOC + FDE, and what you bring",
+       "details": "Analyst background, security, Python, a real deployed system (Ultron). This becomes your LinkedIn About section and interview opener."
+      }
+     ]
+    },
+    {
+     "title": "January — Python, SQL and APIs",
+     "due": "2027-02-07",
+     "steps": [
+      {
+       "title": "SQL: joins, grouping and window functions, 20 practice problems",
+       "details": "FDE work is mostly getting a customer's messy data into shape."
+      },
+      {
+       "title": "APIs: auth (API keys, OAuth), pagination, rate limits, retries — build a small typed client for VirusTotal",
+       "details": "Reused in the phishing triage tool (Phase 3, Project 3)."
+      },
+      {
+       "title": "Testing and code quality: pytest, type hints, ruff on the triage tool from the start"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 8,
+   "title": "Ultron as an FDE case study",
+   "span": "months 2–4",
+   "starts": "2027-01-11",
+   "ends": "2027-04-04",
+   "goal": "Turn Ultron, a real system you built, deployed and run, into the centrepiece of the FDE story, with a security angle.",
+   "checkpoint": "Case-study write-up, threat model, architecture diagram and a 3-minute demo public",
+   "stages": [
+    {
+     "title": "Write it up",
+     "due": "2027-02-28",
+     "steps": [
+      {
+       "title": "Write the Ultron case study: problem, design choices, trade-offs, deployment, what broke and how you fixed it",
+       "details": "Interviewers want the decisions and the mistakes, not the feature list."
+      },
+      {
+       "title": "Draw the architecture diagram (integrations, data flow, Docker on the VPS, auto-deploy)"
+      },
+      {
+       "title": "Write Ultron's threat model: untrusted email and notes as prompt-injection input, read-only IMAP, secrets, no outbound tools",
+       "details": "This is where SOC and FDE meet: securing an LLM system that handles real data."
+      }
+     ]
+    },
+    {
+     "title": "Show it",
+     "due": "2027-04-04",
+     "steps": [
+      {
+       "title": "Record a 3-minute demo of Ultron"
+      },
+      {
+       "title": "Post on LinkedIn about building and securing Ultron"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 9,
+   "title": "Cloud and deploying for real users",
+   "span": "months 4–7",
+   "starts": "2027-03-22",
+   "ends": "2027-06-27",
+   "goal": "After Security+: cloud basics and the core FDE skill, getting a system working for people who aren't engineers.",
+   "checkpoint": "A cloud cert or cloud-deployed project, Ultron running for a friend, and a write-up of what you learned deploying it",
+   "stages": [
+    {
+     "title": "Cloud",
+     "due": "2027-05-02",
+     "steps": [
+      {
+       "title": "Pick one cloud and learn the basics: IAM, networking, storage, serverless, logging",
+       "details": "AWS or Azure, matching the job ads. Optional cert: AWS Cloud Practitioner or AZ-900. Cloud logs also feed SOC work."
+      },
+      {
+       "title": "Deploy the phishing triage tool to the cloud with least-privilege IAM and logging on"
+      }
+     ]
+    },
+    {
+     "title": "Deploy for a real user",
+     "due": "2027-06-27",
+     "steps": [
+      {
+       "title": "Onboard a first friend onto Ultron: their own setup, their own keys, their own data",
+       "details": "This is FDE work on a small scale: requirements, setup, support."
+      },
+      {
+       "title": "Write up what broke during onboarding and what you changed",
+       "details": "Two STAR stories come out of this: working with a non-technical user, and fixing a problem in production."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "phase": 10,
+   "title": "FDE applications and interviews",
+   "span": "months 5–10",
+   "starts": "2027-04-05",
+   "ends": "2027-10-03",
+   "goal": "Apply to FDE and solutions engineering roles alongside SOC L1, focusing on security, defence and AI companies.",
+   "checkpoint": "FDE interviews reached; an offer on either track",
+   "stages": [
+    {
+     "title": "Get ready",
+     "due": "2027-05-02",
+     "steps": [
+      {
+       "title": "Add FDE / solutions engineer targets to the applications tracker",
+       "details": "Defence and government data platforms (your BPSS/SC eligibility helps), AI labs' London offices, security vendors' customer-engineering teams."
+      },
+      {
+       "title": "Make an FDE version of your CV: Ultron, the triage tool and the home lab first"
+      }
+     ]
+    },
+    {
+     "title": "Interview prep",
+     "due": "2027-06-27",
+     "steps": [
+      {
+       "title": "Practise 6 decomposition/case problems out loud (\"a customer wants X: how do you deliver it?\")",
+       "details": "Clarify the goal, find the data, scope an MVP, name the risks. Ultron can play the customer."
+      },
+      {
+       "title": "Live-coding practice: 20 practical problems (parse, transform, call an API) in timed sessions"
+      },
+      {
+       "title": "Prepare a 20-minute deep dive on Ultron for a past-project interview"
+      }
+     ]
+    }
+   ]
   }
  ],
  "habits": [
@@ -329,6 +493,12 @@
    "days": "sat",
    "starts": "2027-03-15",
    "details": "About 3–4 h. Tailor each one, log it in the tracker, check what's getting replies."
+  },
+  {
+   "title": "Career: message an FDE or solutions engineer on LinkedIn",
+   "days": "fri",
+   "starts": "2027-01-08",
+   "details": "Ask what their week looks like and how they got in. One a week."
   }
  ]
 }
